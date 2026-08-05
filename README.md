@@ -4,12 +4,12 @@
 
 <h1>Synapse&nbsp;IDE&nbsp;—&nbsp;GIS&nbsp;&amp;&nbsp;Urban&nbsp;Analytics&nbsp;Workbench</h1>
 
-<p><b>A tri-modal spatial intelligence platform</b> for urban science, planning, risk, equity, and evidence-based decision making.<br/>
+<p><b>A tri-modal spatial intelligence platform</b> for urban science, planning, risk, equity, and Evidence-based Planning.<br/>
 <em>Synapse IDE · Map Explorer (GIS) · Urban Analytics</em> · <code>v0.9.0</code></p>
 
 <p>
 <img alt="version" src="https://img.shields.io/badge/version-0.9.0-0e8a16" />
-<img alt="Build" src="https://img.shields.io/badge/build-passing-brightgreen" />
+<a href="https://github.com/mustafaras/SynapseIDE_urban_analytics/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/mustafaras/SynapseIDE_urban_analytics/actions/workflows/ci.yml/badge.svg" /></a>
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-3178c6" />
 <img alt="React" src="https://img.shields.io/badge/React-19-61dafb" />
 <img alt="Vite" src="https://img.shields.io/badge/Vite-8.x-646cff" />
@@ -17,7 +17,8 @@
 <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-WASM-yellow" />
 <img alt="WebGPU" src="https://img.shields.io/badge/WebGPU-compute-8e44ad" />
 <img alt="Domain" src="https://img.shields.io/badge/domain-GIS%20%2B%20Urban%20Analytics-1b7f6b" />
-<img alt="License" src="https://img.shields.io/badge/license-See%20LICENSE-blue" />
+<a href="LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue" /></a>
+<a href="https://github.com/ossf/scorecard"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/mustafaras/SynapseIDE_urban_analytics/badge" /></a>
 </p>
 
 <table>
@@ -35,15 +36,47 @@
 
 </div>
 
-Repository · [Design Thesis](#1-design-thesis) · [Screen Atlas](#2-screen-atlas) · [Architecture](#3-system-architecture) · [Analytical Flows](#4-analytical-flows) · [Indicators](#5-urban-indicators--formulations) · [Map Engine](#6-map-explorer--geospatial-rendering) · [Compute](#7-engine-layer) · [AI Layer](#8-ai-orchestration) · [IDE Shell](#9-synapse-ide-shell) · [Evidence Model](#10-evidence-and-validity-model) · [Stack](#11-technology-stack) · [Quickstart](#12-quickstart) · [Validation](#13-release-validation-ladder) · [Scientific Limits](#14-scientific-limits-and-integrity)
+Repository · [Open Source](#open-source-research-software) · [Design Thesis](#1-design-thesis) · [Screen Atlas](#2-screen-atlas) · [Architecture](#3-system-architecture) · [Analytical Flows](#4-analytical-flows) · [Indicators](#5-urban-indicators--formulations) · [Map Engine](#6-map-explorer--geospatial-rendering) · [Compute](#7-engine-layer) · [AI Layer](#8-ai-orchestration) · [IDE Shell](#9-synapse-ide-shell) · [Evidence Model](#10-evidence-and-validity-model) · [Stack](#11-technology-stack) · [Quickstart](#12-quickstart) · [Validation](#13-release-validation-ladder) · [Scientific Limits](#14-scientific-limits-and-integrity)
 
 > The city is a system. Synapse is built to read it — analytically, spatially, and honestly.
+
+## Open Source Research Software
+
+Synapse IDE is an Apache-2.0-licensed research software project for transparent GIS, Urban Analytics, Scientific Computing, Spatial Intelligence, and Evidence-based Planning. Its public-interest goal is to make complex spatial methods inspectable, teachable, extensible, and reproducible while keeping uncertainty, data fitness, provenance, and method limits visible.
+
+| Start here | Resource |
+| --- | --- |
+| Install and explore | [Quickstart](#12-quickstart) |
+| Understand the system | [Architecture](ARCHITECTURE.md) and [ADRs](docs/architecture/README.md) |
+| Contribute | [Contributing guide](CONTRIBUTING.md) and [development guide](DEVELOPMENT.md) |
+| Validate research | [Testing standards](docs/implementation/testing-and-validation.md) and [known limitations](docs/release/known-risks-and-limitations.md) |
+| Cite the software | [Citation guide](docs/CITATION.md) and [CITATION.cff](CITATION.cff) |
+| Get help | [Support policy](SUPPORT.md) |
+| Report a vulnerability | [Security policy](SECURITY.md) |
+| Follow project direction | [Roadmap](ROADMAP.md) and [governance](GOVERNANCE.md) |
+
+### Research Philosophy and Ecosystem Value
+
+The project treats software as part of the scientific method. Analytical results should be traceable to inputs, CRS, units, parameters, method versions, random seeds, environment, and evidence. Validation is method-specific: known-answer tests, synthetic patterns, cross-implementation comparisons, accessibility checks, and explicit release gates complement one another rather than collapse into a single “passing” claim.
+
+Synapse IDE connects normally separate open GIS and research-software concerns: interactive cartography, spatial statistics, browser-local compute, reproducible workflows, education, scientific QA, and auditable AI assistance. The intended ecosystem value is a reusable workbench and reference architecture—not a claim of statutory authority, field validation, or autonomous planning judgment.
+
+### AI-Assisted Research
+
+OpenAI, Anthropic, Gemini, and Ollama integrations are optional adapters. Core local GIS and Urban Analytics workflows do not require an AI provider. Model output is treated as a proposal that requires human review; provider use, model identity, guardrail state, and environment-dependent limitations should be recorded in reproducible research.
+
+### Community, Citation, and Acknowledgements
+
+Contributions are welcome from researchers, planners, educators, students, GIS practitioners, and software engineers. Participation is governed by the [Contributor Covenant](CODE_OF_CONDUCT.md). When publishing work that uses Synapse IDE, cite the exact release or commit and document the data and analytical configuration described in the [citation guide](docs/CITATION.md).
+
+Synapse IDE builds on the open-source work of the React, TypeScript, Vite, deck.gl, MapLibre, DuckDB, GeoPandas, PySAL, GDAL, GEOS, and wider geospatial and Scientific Computing communities. Optional commercial and open AI or map providers remain the property and responsibility of their respective maintainers.
+
 
 ---
 
 ## 1. Design Thesis
 
-Synapse Urban Analytics Workbench was not designed as a themed GIS viewer or a static dashboard generator.
+Synapse IDE was not designed as a themed GIS viewer or a static dashboard generator.
 
 The goal is to answer three structural problems in urban analysis work:
 
@@ -1508,7 +1541,7 @@ reportError({
 
 Most GIS visualization platforms stop at basemaps, popups, and styled polygons.
 
-Synapse Urban Analytics Workbench is built at the intersection of three things that rarely coexist in the same product.
+Synapse IDE is built at the intersection of three things that rarely coexist in the same product.
 
 ### 20.1 Scientific Depth Without Scientific Pretense
 
@@ -1538,4 +1571,4 @@ This is a planning cockpit — built on rigorous GIS foundations, explicit analy
 
 ---
 
-Synapse Urban Analytics Workbench — June 2026
+Synapse IDE — June 2026
