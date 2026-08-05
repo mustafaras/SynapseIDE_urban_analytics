@@ -5,9 +5,15 @@ path = [
   ".github/**",
   ".env.example",
   ".gitignore",
+  ".nvmrc",
   "*.md",
   "CITATION.cff",
+  "CODEOWNERS",
+  "REUSE.toml",
+  "docs/*.md",
+  "docs/**/*.md",
   "environment.yml",
+  "examples/**",
   "package.json",
   "package-lock.json",
   "requirements.txt"
@@ -16,5 +22,7 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Mustafa Raşit Şahin"
 SPDX-License-Identifier = "Apache-2.0"
 
-# Source, test, data, and media trees require a maintainer-verified provenance
-# inventory before aggregate REUSE annotations are safe. See ROADMAP.md.
+# Application source, tests, data, models, and media are intentionally not
+# assigned aggregate ownership here. Each such tree must be covered only after
+# maintainer-verified provenance review. See:
+# docs/governance/licensing-and-provenance.md

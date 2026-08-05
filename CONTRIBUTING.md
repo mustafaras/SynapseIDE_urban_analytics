@@ -44,3 +44,8 @@ Maintainers may request changes, split an oversized contribution, or decline wor
 ## Licensing
 
 By submitting a contribution, you agree that it is your original work or that you have the right to submit it, and that it is licensed under the [Apache License 2.0](LICENSE). Third-party content must retain compatible licensing and attribution.
+
+
+## Third-Party Material
+
+Before submitting data, models, images, fonts, WebAssembly binaries, or other third-party material, review the [licensing and provenance policy](docs/governance/licensing-and-provenance.md). Identify the source, version or retrieval date, license, required attribution, transformation history, and redistribution permission in the pull request.
