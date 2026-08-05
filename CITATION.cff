@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Synapse IDE in research, teaching, or practice, please cite the software."
+title: "Synapse IDE: GIS & Urban Analytics Workbench"
+type: software
+authors:
+  - family-names: "Şahin"
+    given-names: "Mustafa Raşit"
+    alias: "mustafaras"
+    # TODO(maintainer): Add a verified ORCID iD before the first archival release.
+repository-code: "https://github.com/mustafaras/SynapseIDE_urban_analytics"
+url: "https://mustafaras.github.io/SynapseIDE_urban_analytics/"
+version: 0.9.0
+date-released: 2026-06-20
+license: Apache-2.0
+keywords:
+  - GIS
+  - Urban Analytics
+  - Scientific Computing
+  - Spatial Intelligence
+  - Evidence-based Planning
+  - reproducible research
+  - research software
+abstract: >-
+  Synapse IDE is a browser-based Spatial Intelligence platform integrating a
+  reproducible development environment, GIS workspace, and Urban Analytics
+  methods for transparent, evidence-based planning and education.
