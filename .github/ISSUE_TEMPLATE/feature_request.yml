@@ -1,0 +1,44 @@
+name: Feature or research-method proposal
+description: Propose an improvement to GIS, Urban Analytics, Scientific Computing, or Evidence-based Planning workflows.
+title: "[Proposal]: "
+labels:
+  - enhancement
+body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and reviewed ROADMAP.md.
+          required: true
+        - label: I can describe the user or research problem without prescribing an implementation.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and beneficiaries
+      description: What problem should Synapse IDE solve, for whom, and why is it important?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the desired behavior, workflow, or research capability.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Scientific basis and validation
+      description: Cite primary methods or standards and describe assumptions, CRS/units, reference data, uncertainty, and a validation plan.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and limitations
+      description: What alternatives exist, and what should this proposal explicitly not claim or do?
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproducibility and ecosystem value
+      description: Explain how the work could be tested, taught, extended, or reused in the open GIS and research-software ecosystem.

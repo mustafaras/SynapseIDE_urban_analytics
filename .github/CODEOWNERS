@@ -1,0 +1,17 @@
+# Default review responsibility
+* @mustafaras
+
+# Community, governance, security, and release policy
+/LICENSE @mustafaras
+/CODE_OF_CONDUCT.md @mustafaras
+/GOVERNANCE.md @mustafaras
+/SECURITY.md @mustafaras
+/RELEASE.md @mustafaras
+/.github/ @mustafaras
+
+# Scientific methods and architecture contracts
+/src/features/urbanAnalytics/ @mustafaras
+/src/engine/ @mustafaras
+/docs/architecture/ @mustafaras
+/docs/implementation/ @mustafaras
+/docs/release/ @mustafaras

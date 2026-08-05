@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible defect in Synapse IDE.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Synapse IDE. Do not include credentials, personal data, restricted datasets, or vulnerability details. Report security issues privately through SECURITY.md.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and read the relevant documentation.
+          required: true
+        - label: This is not a security vulnerability or support request.
+          required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Provide deterministic steps and a minimal non-sensitive sample if possible.
+      placeholder: |
+        1. Open...
+        2. Configure...
+        3. Run...
+        4. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: scientific-context
+    attributes:
+      label: Scientific and spatial context
+      description: Include data format, CRS, units, method, parameters, expected reference result, and whether the path is demo or provider-dependent.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.9.0 or full commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, operating system, Node version, hardware limits, and relevant provider configuration without secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste redacted logs or attach screenshots. Remove tokens, personal data, and private coordinates.
+      render: shell

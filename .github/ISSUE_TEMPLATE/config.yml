@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mustafaras/SynapseIDE_urban_analytics/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue.
+  - name: Support policy
+    url: https://github.com/mustafaras/SynapseIDE_urban_analytics/blob/master/SUPPORT.md
+    about: Check support scope and documentation before opening an issue.
