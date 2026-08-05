@@ -50,6 +50,7 @@ Synapse IDE is an Apache-2.0-licensed research software project for transparent 
 | Understand the system | [Architecture](ARCHITECTURE.md) and [ADRs](docs/architecture/README.md) |
 | Contribute | [Contributing guide](CONTRIBUTING.md) and [development guide](DEVELOPMENT.md) |
 | Validate research | [Testing standards](docs/implementation/testing-and-validation.md) and [known limitations](docs/release/known-risks-and-limitations.md) |
+| Reproduce a worked example | [Synthetic urban accessibility fixture](examples/urban-accessibility/) |
 | Cite the software | [Citation guide](docs/CITATION.md) and [CITATION.cff](CITATION.cff) |
 | Get help | [Support policy](SUPPORT.md) |
 | Report a vulnerability | [Security policy](SECURITY.md) |
