@@ -3,7 +3,7 @@
 Date: 2026-05-30
 Audience: Urban analysts, planners, reviewers, and report authors
 
-Map Explorer is the browser GIS workspace inside the Urban Analytics Workbench. It is designed for auditable spatial review: every source, CRS assumption, QA caveat, generated result, and report handoff should remain visible.
+Map Explorer is the GIS workspace inside Synapse IDE. It is designed for auditable spatial review: every source, CRS assumption, QA caveat, generated result, and report handoff should remain visible.
 
 ## Workspace Layout
 

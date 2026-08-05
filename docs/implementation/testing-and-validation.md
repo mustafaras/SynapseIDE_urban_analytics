@@ -1,4 +1,4 @@
-# SynapseCore Urban Analytics — Testing & Validation Standards
+# Synapse IDE — Testing and Validation Standards
 
 > **Scope**: All modules implemented under the Urban Analytics Strengthening Program
 

@@ -1,4 +1,4 @@
-# Urban Analytics Workbench — pip-only fallback
+# Synapse IDE — pip-only fallback
 # For conda users, prefer environment.yml
 
 # Core geospatial
