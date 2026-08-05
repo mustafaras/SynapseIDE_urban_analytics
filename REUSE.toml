@@ -1,0 +1,20 @@
+version = 1
+
+[[annotations]]
+path = [
+  ".github/**",
+  ".env.example",
+  ".gitignore",
+  "*.md",
+  "CITATION.cff",
+  "environment.yml",
+  "package.json",
+  "package-lock.json",
+  "requirements.txt"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Mustafa Raşit Şahin"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Source, test, data, and media trees require a maintainer-verified provenance
+# inventory before aggregate REUSE annotations are safe. See ROADMAP.md.
