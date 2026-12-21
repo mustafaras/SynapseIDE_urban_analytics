@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synapse IDE · Agent prompt library</title>
+<style>
+:root{color-scheme:light;--ink:#172d37;--muted:#53656b;--line:#d6dfde;--teal:#05645f;--paper:#f3f6f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif;background:var(--paper)}
+header{background:#112f3b;color:white;border-bottom:3px solid #dfa955}header>div,main{margin:auto;max-width:1660px;padding:18px 3vw}
+.row,nav,.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brand,small,.id,summary{font:600 13px/1.5 Consolas,monospace;letter-spacing:.025em}
+.brand{color:#f7c77d}nav{gap:18px}nav a{color:#e4eeec;font-size:14px}a{color:var(--teal);text-underline-offset:3px}
+h1{font-size:clamp(24px,2.2vw,35px);font-weight:620;letter-spacing:-.035em;margin:7px 0 0}header p{margin:0;color:#cfdfde}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px;color:#3c555d;min-width:0}
+label:first-child{flex:1;min-width:190px}
+button,input,select,textarea{background:white;border:1px solid #aebebf;border-radius:5px;color:var(--ink);font:inherit;min-width:0;max-width:100%}
+button,input,select{height:40px;padding:0 12px}button{cursor:pointer;font-weight:600}
+button:hover{background:#ebf4f1}button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #cb7617;outline-offset:3px}
+#copy{background:#08615e;color:white;border-color:#08615e}#copy:hover{background:#074e4c}
+.grid{display:grid;grid-template-columns:minmax(285px,31%) minmax(0,1fr);gap:20px;align-items:start}
+aside,article{border:1px solid var(--line);background:white;border-radius:7px;overflow:hidden}
+aside{position:sticky;top:12px}#count{display:block;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}
+#list{max-height:calc(100vh - 304px);min-height:220px;overflow:auto;scrollbar-width:thin}
+.item{display:block;text-decoration:none;padding:12px 16px;border-left:4px solid transparent;border-bottom:1px solid #e2e7e5;color:var(--ink);line-height:1.38}
+.item:focus-visible{outline-offset:-4px}.item:hover{background:var(--paper)}.item[aria-current]{border-left-color:var(--teal);background:#e3f1ef}
+.item small{display:block;color:var(--muted);margin-bottom:4px;font-size:12px}.item strong{color:var(--teal)}
+article{padding:22px clamp(16px,2vw,36px);overflow-wrap:anywhere}h2{font-size:clamp(21px,1.7vw,28px);line-height:1.23;letter-spacing:-.021em;margin:14px 0 8px;max-width:52ch}
+.id{color:var(--teal)}#meta,footer,output{color:var(--muted)}#deps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:12px 0}
+#deps a{background:#ecf4f1;padding:2px 6px;border-radius:3px}
+#goal{border-left:3px solid #c88e2c;padding:6px 14px;background:#fff9ee;margin:16px 0;line-height:1.5}#goal p{margin:4px 0}
+summary{cursor:pointer;color:var(--teal);font-size:14px}details{margin:14px 0}
+textarea{display:block;resize:vertical;width:100%;background:#f8faf9;font:14px/1.6 Consolas,monospace;padding:16px;height:clamp(310px,43vh,680px);margin-top:8px}
+#status{font-size:14px;color:var(--teal);font-weight:600}footer{font-size:13px;margin-top:14px}footer a{margin-right:15px}
+[hidden]{display:none!important}
+@media(max-width:840px){.grid{grid-template-columns:1fr}aside{position:static}#list{max-height:210px;min-height:0}label:first-child{min-width:100%}label{flex:1 1 130px}.row{gap:6px}.buttons{gap:6px}main{padding:14px}nav{gap:12px}article{padding:14px}}
+</style></head>
+<body><header><div><div class="row"><span class="brand">SYNAPSE IDE &nbsp;/&nbsp; URBAN ANALYTICS</span>
+<nav><a href="START_HERE.md">Start here</a><a href="design/index.html">Design atlas</a><a href="README.md">Assessment</a><a href="11_AGENT_GUIDE.md">Agent guide</a><a href="10_MILESTONES.md">Milestones</a><a href="ALL_PROMPTS.md" download>Full text</a><a href="queue.csv" download>Download CSV</a></nav></div>
+<div class="row"><h1>Agent prompt library</h1><p>@@COUNT@@ planned tasks &nbsp;·&nbsp; 7 waves &nbsp;·&nbsp; Baseline 9e45894</p></div></div></header>
+<main>
+<form id="filters">
+<label>Search by task, finding or keyword<input id="query" type="search" placeholder="Try 007, D03, F14 or raster"></label>
+<label>Workstream<select id="track"><option value="">All workstreams</option></select></label>
+<label>Assignment<select id="kind"><option value="">All types</option></select></label>
+<label>Wave<select id="wave"><option value="">All waves</option></select></label>
+<label>Priority<select id="priority"><option value="">All priorities</option></select></label>
+<label>Owner<select id="owner"><option value="">All roles</option></select></label>
+<button type="reset">Clear</button></form>
+<div class="grid"><aside aria-label="Ordered work list"><output id="count" aria-live="polite"></output><div id="list"></div></aside>
+<article id="detail" tabindex="-1"><div class="row"><span id="meta" class="id"></span><div class="buttons"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+<h2 id="title"></h2><p id="instruction" hidden></p><div id="deps"></div>
+<section id="goal"><strong>Acceptance test</strong><p id="test"></p></section>
+<a id="shot" hidden>Open baseline image</a><details><summary id="findings"></summary><div id="notes"></div></details>
+<div class="row"><label for="prompt">Complete prompt</label><span id="status" role="status"></span><button id="copy">Copy prompt</button></div>
+<textarea id="prompt" readonly spellcheck="false" aria-label="Complete prompt"></textarea>
+<footer><a id="md">Open Markdown</a><a id="source">Work order</a><a href="prompts/README.md">All prompts</a><a href="03_FINDINGS.md">Findings</a>
+<p>Copy one prompt at a time. Verify predecessor receipts before starting. This offline view shows the plan and does not execute tasks or track completion.</p></footer></article>
+</div><noscript><a href="prompts/README.md">Open the Markdown prompt library</a></noscript></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent);
+const tracks={D:'Design',T:'Engineering',W:'Workflows',R:'Research',U:'Usability',G:'GIS',A:'Urban analytics',Q:'Qualification'};
+const keys=['kind','track','owner','wave','priority'];
+for(const t of data)t.track=tracks[t.id[0]];
+for(const k of keys)for(const value of [...new Set(data.map(t=>t[k]))].sort())el(k).add(new Option(value,value));
+let visible=[],selected=location.hash.slice(1)||data[0].id;
+const link=(id,title)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=title;return a};
+function render(){
+ const b=visible.findIndex(t=>t.id===selected),t=visible[b];
+ el('detail').hidden=!t;
+ for(const row of el('list').children)if(row.hash==='#'+selected)row.setAttribute('aria-current','step');else row.removeAttribute('aria-current');
+ if(!t)return;
+ el('meta').textContent=t.sequence+' / @@COUNT@@  ·  '+t.id+'  ·  Wave '+t.wave+'  ·  '+t.priority+'  ·  '+t.owner;
+ el('title').textContent=t.action;
+ el('shot').hidden=!t.image;
+ if(t.image){el('shot').href=t.image;el('shot').textContent='Open reference image · '+t.image.split('/').pop();}
+ el('meta').textContent+='  ·  '+t.kind;
+ if(t.id!==t.group)el('meta').append('  ·  ',link(t.group,'Review '+t.group));
+ el('test').textContent=t.acceptance;
+ el('instruction').textContent=t.kind==='Design'?t.approach:'';
+ el('instruction').hidden=t.kind!=='Design';
+ el('prev').disabled=b===0;el('next').disabled=b===visible.length-1;
+ el('deps').textContent=t.requires?'Requires ':'Start here · No predecessor';
+ for(const ref of t.requires.split(' ').filter(Boolean))el('deps').append(link(ref,ref));
+ el('findings').textContent='Related findings  ·  '+t.findings;
+ el('notes').replaceChildren();
+ for(const line of t.notes.split('\n')){
+  const p=document.createElement('p');p.textContent=line.slice(2);el('notes').append(p);
+ }
+ el('prompt').value=t.text;el('prompt').scrollTop=0;el('status').textContent='';
+ el('md').href=t.prompt;el('source').href=t.source;
+ const current=el('list').querySelector('[aria-current]');
+ if(current){const l=el('list'),r=current.getBoundingClientRect(),bounds=l.getBoundingClientRect();if(r.top<bounds.top||r.bottom>bounds.bottom)l.scrollTop+=r.top-bounds.top;}
+}
+function refresh(){
+ const q=el('query').value.toLowerCase().trim();
+ visible=data.filter(t=>keys.every(k=>!el(k).value||t[k]===el(k).value)&&(!q||(/^\d{3}$/.test(q)?t.sequence===q:/^[twrugaqfd]\d\d(-\d+)?$/.test(q)?(t.id+' '+t.group+' '+t.findings).toLowerCase().split(' ').includes(q):[t.id,t.action,t.approach,t.acceptance,t.findings,t.anchors,t.track].join(' ').toLowerCase().includes(q))));
+ el('count').textContent=visible.length?visible.length+' of '+data.length+' prompts':'No matches. Clear filters to start again.';
+ el('list').replaceChildren();
+ for(const t of visible){
+  const a=link(t.id,''),s=document.createElement('small'),strong=document.createElement('strong');
+  strong.textContent=t.sequence+' · '+t.id;s.append(strong,'  ·  '+t.priority+'  ·  Wave '+t.wave+'  ·  '+t.owner);a.className='item';a.append(s,t.action);el('list').append(a);
+ }
+ if(visible.length&&!visible.some(t=>t.id===selected))selected=visible[0].id;
+ render();
+}
+function choose(id){
+ if(!data.some(t=>t.id===id))return;
+ selected=id;
+ if(!visible.some(t=>t.id===id)){el('filters').reset();refresh();}else render();
+}
+function step(dir){
+ const t=visible[visible.findIndex(x=>x.id===selected)+dir];
+ if(t){location.hash=t.id;choose(t.id);}
+}
+el('filters').oninput=refresh;
+el('filters').onsubmit=e=>e.preventDefault();
+el('filters').onreset=()=>setTimeout(refresh,0);
+window.onhashchange=()=>choose(location.hash.slice(1)||data[0].id);
+el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a)return;
+ choose(a.hash.slice(1));
+ if(innerWidth<841)el('detail').focus();
+});
+el('copy').onclick=async()=>{
+ const box=el('prompt'),id=selected;
+ let ok=false;
+ try{await navigator.clipboard.writeText(box.value);ok=true;}catch{box.focus();box.select();try{ok=document.execCommand('copy')}catch{}}
+ if(selected===id)el('status').textContent=ok?id+' copied':'Text selected. Press Ctrl+C or ⌘C.';
+};
+refresh();
+</script></body></html>

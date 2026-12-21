@@ -1,0 +1,49 @@
+vehicleKmTravelled|Use 100 vehicles/day over 2 km plus 50 over 3 km and a zero third class. Expect 350 and reject a negative length.
+modeSplit|Use 1, 2, 3 and 4 trips. If all non-car modes qualify, expect 60 percent. Reject zero total trips.
+transitServiceFrequency|Compare 12 departures at three stops over one hour versus two. Require a stated window before interpreting 4 as an hourly rate.
+cycleLaneConnectivity|Compare a connected cycle with an isolated vertex added. Declare graph assumptions and refuse undefined small-graph denominators.
+parkingUtilisation|Check 3 of 4 equals 0.75. Treat apparent occupancy above capacity under a documented overflow rule.
+averageCommuteTime|One 10-minute and three 30-minute trips yield 25 minutes. A zero-trip mode cannot skew the mean.
+roadSafetyIndex|Double exposure at fixed severity. Check the expected halving and the matching of annual crashes to daily traffic.
+lastMileAccess|Test membership at 399, 400 and 401 m under an explicit distance rule. Reject a population above the total.
+buildingEnergyIntensity|Use 12000 kWh per year and 200 m² for 60. A monthly numerator needs explicit conversion.
+renewableEnergyShare|25 of 100 yields 25 percent. Distinguish no supply from a measured renewable share of zero.
+carbonFootprintPerCapita|Three sectors at 1, 2 and 3 tonnes over two residents yield 3 per person. An unreported sector must remain distinguishable.
+urbanAlbedo|Check 200 over 800 equals 0.25. Nighttime 0 over 0 cannot establish a reflective surface.
+coolingDegreeDays|Compare daily temperatures 16 and 24 against base 20. Daily excess totals 4. A seasonal-mean approximation must disclose the discrepancy.
+evapotranspiration|Set wind to zero and recompute the radiation term independently. Test inconsistent pressure units and a singular denominator.
+embodiedCarbon|Two 100 kg materials at factors 1 and 2 plus a zero third mass over 50 m² yield 6. Reject an unknown nonzero material factor.
+spacematrixPosition|For floor area 300, plot 100 and footprint 60 require both FSI 3 and GSI 0.6. A scalar cannot stand for the pair.
+blockDensityProfile|Test immediately below, on and above one named threshold. Withhold a class if the rule table has no defensible basis.
+edgeDensity|500 m over 2 ha yields 250 m/ha. Count a shared edge under an explicit single or double convention.
+patchRichness|A,A,B yields two types. If the calculator only accepts a supplied count, disclose that distinction and reject a fractional count.
+fractalDimension|A 10 m square has P=40 and A=100. Expect 1 under the catalog rule. Reject the logarithmic singularity at area 1.
+skyViewFactor|Pi steradians yields 0.5. Check hemisphere bounds and distinguish solid angles from degrees.
+streetWallContinuity|60 m continuous out of 80 m yields 75 percent. Reject overlap that pushes frontage over 100 percent.
+buildingHeightVariance|Mean 20 and standard deviation 5 give CV 0.25. Resolve the variance versus CV naming conflict and check a zero mean.
+socialCohesionIndex|Use 20,40,60,80 on a common scale for 50. A missing trust score cannot silently become zero.
+culturalFacilityAccess|At beta zero compare with the sum of opportunities. Increasing positive travel time under positive decay cannot increase access.
+childFriendlyScore|Four scores of 100 and one of 0 give 80. Detect reverse coding of a pollution exposure.
+ageFriendlyScore|Seven domains at 80 and one at 0 give 70. Report omitted domains and avoid implying institutional validation.
+foodDesertIndex|20 beyond a catchment of 100 gives 20 percent. Test unknown network coverage separately from unreachable residents.
+publicSpaceQuality|Scores 0,20,60,80 average 40. A missing safety score must remain distinct from a safety score of zero.
+nighttimeEconomy|Six establishments over 0.5 km² give 12 per km². Test the declared closing-time cutoff and timezone.
+waterConsumptionPerCapita|1200 litres supplied to ten people gives 120 per day. Reconcile supply versus consumption labels and reject a missing population.
+stormwaterRunoffCoeff|Mix coefficient 1 over one unit area with 0 over three and a zero third area. Expect 0.25. Reject overlapping classes.
+sewerCapacityRatio|Flow 12 over capacity 10 yields 1.2. Keep evidence of overload and reject missing design capacity.
+roadPavementCondition|Scores 100 and 40 weighted by 1 and 3 lane-km give 55 with a zero third length. Check lane-km versus route-km.
+utilityReliability|Ten outage hours over 100 give 0.9. Reject overlapping downtime counted twice.
+greenInfrastructureRatio|Green 40, permeable 30 and overlap 10 on area 100 give union share 0.6. Resolve the catalog omission and reject impossible overlap.
+planningPermitEfficiency|30 days across three permits gives 10. Reconcile open cases and zero completed permits.
+openDataMaturity|Three dimensions at 100 and one at 20 give 80. Verify update frequency has been normalized before averaging.
+smartCityReadiness|Use 10,30,50,70 for 40. Check inconsistent component scales and disclose the weighting decision.
+publicParticipationRate|100 submissions over five actions and 10000 residents give 2 per action per thousand. Keep repeated submissions distinct from unique people.
+intermodalIntegration|Holding three scores fixed, increasing a normalized component by 20 adds 5. Reject raw transfer minutes passed as a benefit.
+heritageDensity|Six listed assets in 3 km² give 2 per km². Deduplicate an asset crossing two reporting units.
+facadeIntactness|Three of four original elements give 75 percent. Test replacements counted as preserved against the stated rule.
+culturalLandscapeDiversity|Check five equal shares and a single occupied class against a fixed five-class normalization. Define zero-log-zero and reject all-zero support.
+intangibleHeritageVitality|Set all three counts to half of their positive benchmarks. Expect 50 under equal weights. Reject a zero benchmark.
+publicSpacePerCapita_adj|600 m² usable area over 30 residents gives 20. Separate gross land from usable area and reject an unknown population.
+essentialServiceProximity|Test the 15-minute boundary with an unreachable origin. Keep missing service coverage distinct from zero access.
+housingDensityRisk|Three factors of 0.5 yield 12.5. Test a missing factor and prevent a risk score being labeled a calibrated probability.
+digitalAccessEquity|Ten identical positive rates give zero inequality. Compare one nonzero decile under the declared finite-sample convention. Distinguish no subscriptions from equal positive coverage.

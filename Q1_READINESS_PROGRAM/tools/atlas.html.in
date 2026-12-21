@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design atlas · Synapse IDE</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 'Segoe UI',sans-serif;background:#f5f7f6;color:#142f38}
+header{background:#112f3b;color:white;border-bottom:3px solid #d7a352;padding:2rem 0}
+main,header>div{max-width:1460px;margin:auto;padding:0 4vw}
+nav{display:flex;gap:1rem;flex-wrap:wrap}header a{color:#def5f3}h1{margin:10px 0;font-size:clamp(32px,4vw,60px);line-height:1.1;letter-spacing:-.04em}
+header p{max-width:75ch;color:#cfe0e2}small,b{font:600 .9rem/1.5 Consolas,monospace}small{letter-spacing:.05em;color:#08615e}
+section{display:grid;grid-template-columns:1.8fr 1fr;gap:4vw;border-bottom:1px solid #cad6d4;padding:40px 0;align-items:start}
+section>div{min-width:0}h2,h3{margin:6px 0}h2{font-size:1.7rem;letter-spacing:-.03em}p{margin:8px 0 18px}
+img{width:100%;height:auto;display:block;background:#182839}a{text-underline-offset:4px}a:focus-visible{outline:3px solid #d78c2a;outline-offset:3px}
+ul{padding:0;list-style:none}li a{display:flex;gap:12px;color:#095b57;border-top:1px solid #ccdad9;padding:10px 0;text-decoration:none}
+li a:hover{text-decoration:underline}img+p,section p:last-child{font-size:.88rem;color:#52656b}
+.budget{display:flex;height:42px;margin:8px 0 16px;font:600 .9rem/42px Consolas,monospace}
+.budget span{background:#d3dfe0;overflow:hidden;text-align:center}.budget .main{background:#08615e;color:#fff}
+.budget.old .main{background:#883e15}article{margin-top:32px}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:4px}section>div:last-child{max-height:330px;overflow:auto;padding:5px}.budget{font-size:12px}}
+</style></head><body><header><div><nav><a href="../index.html">Prompt library</a><a href="README.md">Design direction</a><a href="PROMPTS.md" download>76 prompts</a><a href="#07-map">Map</a><a href="#08-tablet">Tablet</a></nav>
+<h1>Design atlas</h1><p>Nine original screen states. Open the evidence at full size, then choose a focused assignment. The links include related states that still need a fresh capture. Small button counts flag candidates for inspection.</p></div></header>
+<main><article><small>LAYOUT STUDY / 1280 × 600</small><h2>Recover space for the active workflow</h2>
+<p>Default track allocation in CSS pixels · Navigation / Task / Inspector</p>
+<div class="budget old"><span style="width:39.0625%">500</span><span class="main" style="width:14.0625%">180</span><span style="width:46.875%">600</span></div>
+<p>Proposed allocation · Verify an effective task width of at least 560 px in D03</p>
+<div class="budget"><span style="width:18.75%">240</span><span class="main" style="width:56.25%">720</span><span style="width:25%">320</span></div></article>
+@@GALLERY@@
+</main></body></html>

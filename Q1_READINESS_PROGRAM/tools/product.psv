@@ -1,0 +1,36 @@
+Q01|0 P0 Research T01|F12 F26 F29|F/flowTypes.ts U/indicators/catalog.ts U/calculators/index.ts S/processing/MapProcessingRegistry.ts Q/03_FINDINGS.md
+Q02|0 P0 Statistics T01 R01|F14 F15 F29|Q/05_RESEARCH_PROTOCOL.md Q/10_MILESTONES.md Stats/autocorrelation/__tests__/SpatialWeights.test.ts S/__tests__/GeometryWorkflowEngine.test.ts
+U01|1 P1 UX Q01 T14|F09 F26|U/WelcomeModal.tsx src/App.tsx U/__tests__/WelcomeModal.a11y.test.tsx e2e/accessibility-audit.spec.ts
+U02|1 P1 UX Q01 T14 T24|F09 F24|src/stores/usePanelBridgeStore.ts U/useUrbanContextStore.ts S/bridge/MapUrbanBridgeService.ts e2e/map-context-and-geojson.spec.ts
+U08|1 P1 UX Q01|F26|src/i18n src/locales S/MapDataImporter.ts e2e/map-csv-kml-gpx-import.spec.ts
+U03|2 P1 UX U02 T04 T20|F28|S/commands/MapCommandPalette.ts M/MapToolbar.tsx src/services/commandRegistry.ts e2e/map-command-palette-p53.spec.ts
+U04|2 P1 Platform U02 T17|F24 F25|src/workers/pool/BackgroundWorkerPool.ts src/centerpanel/components/BackgroundTasksControl.tsx S/SpatialStatsExecutionQueue.ts e2e/map-performance-diagnostics.spec.ts
+G01|2 P1 GIS U01 U08 T31 T20|F19|S/MapDataImporter.ts M/controllers/useMapDataOutputController.ts S/__tests__/MapDataIO.test.ts e2e/map-csv-kml-gpx-import.spec.ts
+G02|2 P0 GIS T20 T21 Q02|F11 F17|S/crs/MapProjectionService.ts S/crs/ExecutionCrsPlanner.ts S/__tests__/ExecutionCrsPlanner.test.ts e2e/map-processing-toolbox.spec.ts
+G03|2 P1 GIS U02 G01|F24 F26|M/table M/MapSelectionTools.tsx src/stores/useMapExplorerStore.ts e2e/map-contents.spec.ts
+A01|2 P0 Analytics U02 G02 G03 T17|F10 F11 F13|U/StudyAreaPicker.tsx U/useUrbanContextStore.ts U/__tests__/studyAreaSelection.test.ts e2e/p08-aoi-analysis-capture.spec.ts
+U05|3 P1 UX U03 G02 T22|F12 F26|S/processing/MapProcessingRegistry.ts M/processing F/workflowReadiness.ts e2e/map-processing-toolbox-design.spec.ts
+U06|3 P1 UX U03 G03|F26|M/MapSelectionTools.tsx M/table U/UrbanAnalyticsModal.tsx e2e/accessibility-audit.spec.ts
+U07|3 P1 IDE T32 T35 T37|F20 F23 F24|src/components/ide/EnhancedIDE.tsx src/stores/editorStore.ts S/MapPersistenceService.ts src/stores/__tests__/editorStore.test.ts e2e/release-candidate-ui.spec.ts
+G04|3 P1 GIS G02 G03|F11 F26|M/drawGeometryOps.ts S/DrawnGeometryValidation.ts S/__tests__/DrawnGeometryValidation.test.ts e2e/map-undo-p54.spec.ts
+G05|3 P1 GIS G04 T17|F13 F14|S/topology/TopologyRepairService.ts src/workers/topologyRepairWorker.ts S/__tests__/TopologyRepairService.test.ts e2e/map-topology-repair.spec.ts
+G06|3 P0 GIS G02 G03 U04 Q02|F11 F17 F25|S/geometry/GeometryWorkflowEngine.ts S/geometry/mapWorkflowWorkerExecutor.ts S/__tests__/GeometryWorkflowEngine.test.ts e2e/map-processing-toolbox-tools.spec.ts
+G07|3 P1 GIS G03 Q02|F10 F26|S/join/MapJoinPreviewService.ts S/__tests__/MapJoinPreviewService.test.ts e2e/map-join-relate-preview.spec.ts
+G08|3 P1 GIS G03 U04 T30|F18 F25|S/query/MapQueryPlanner.ts src/engine/spatial-db/SpatialDB.ts src/engine/spatial-db/__tests__/SpatialDB.test.ts e2e/map-columnar-io.spec.ts
+G09|3 P1 GIS G02 U04 Q02|F06 F10|S/raster/GeoTiffParser.ts S/raster/RasterQAService.ts S/__tests__/RasterHistogramEngine.test.ts e2e/map-raster.spec.ts
+G10|3 P1 Cartography G03 U06|F26|S/cartography/AdvancedCartographyEngine.ts M/style S/labels e2e/map-choropleth.spec.ts e2e/map-labeling.spec.ts
+G11|3 P1 GIS G03 U08 T17|F09 F24|S/temporal/TemporalPlaybackEngine.ts src/stores/useTemporalLayerStore.ts e2e/map-temporal-player.spec.ts
+G12|3 P1 GIS T13 T37 T44|F24 F27|S/MapOfflinePackageService.ts S/sources/MapConnectionRegistry.ts S/__tests__/MapOfflinePackageService.test.ts e2e/map-external-service.spec.ts
+A02|3 P1 Methods A01 U05 T19 T22|F07 F10 F12|U/context/methodValidity.ts U/lib/workflowReadiness.ts U/__tests__/urbanMethodValidity.test.ts e2e/map-urban-method-compatibility.spec.ts
+A03|3 P0 Methods G07 A01 T23|F10 F12 F16|U/indicators/catalog.ts U/indicators/shared.ts U/indicators/__tests__/catalog.test.ts e2e/indicator-catalog.spec.ts
+A04|3 P0 Statistics A02 A03 T28 Q02|F14 F15 F16 F29|Stats/autocorrelation/GlobalMoransI.ts S/SpatialStatsExecutionService.ts S/__tests__/SpatialStatsExecutionService.test.ts e2e/map-spatial-stats-renderers.spec.ts
+G13|4 P1 GIS G06 G07 G08 T17|F09 F24|S/model/MapModelBuilder.ts S/processing/MapProcessingExecutor.ts S/__tests__/MapModelBuilder.test.ts e2e/map-model-builder.spec.ts
+G14|4 P1 Cartography G10 G11 T18 W17|F09 F26|S/layout/MapLayoutComposer.ts S/MapExportService.ts S/__tests__/MapLayoutComposerV2.test.ts e2e/map-layout-book.spec.ts e2e/map-figure-composer.spec.ts
+A05|4 P0 Statistics A04 R03 T29|F14 F16 F29|Stats/autocorrelation/SpatialWeights.ts S/SpatialStatsExecutionService.ts U/context/methodValidity.ts Q/05_RESEARCH_PROTOCOL.md
+A07|4 P1 Analytics T36 A04 G03 W17|F09 F24 F27|src/features/dashboard/advancedCharts.tsx U/context/dashboardArtifactBuilder.ts src/features/dashboard/__tests__/dashboardWidgetContent.test.tsx e2e/map-evidence-publication.spec.ts
+A08|4 P1 IDE T32 A04 U07 W17|F13 F20 F29|src/services/editorBridge.ts S/MapCodeArtifactRequestService.ts S/IdeToMapArtifactRecognitionService.ts U/__tests__/codeArtifactRequests.integration.test.ts
+Q04|4 P0 Research R03 A05 A08 G06 G09 T41|F14 F15 F29|Q/05_RESEARCH_PROTOCOL.md Q/10_MILESTONES.md Q/08_RECEIPTS.md
+A06|5 P1 Analytics W06 W14 W02 A03|F08 F29|F/EquityAuditFlow.tsx F/FacilityOptimisationFlow.tsx src/engine/network/Accessibility.ts e2e/analytical-journeys.spec.ts
+Q03|5 P1 UX U01 U05 U06 U07 U08 A02 A07 G14 T42|F26 F29|Q/10_MILESTONES.md Q/08_RECEIPTS.md e2e/accessibility-audit.spec.ts
+Q05|5 P0 QA Q03 G05 G12 G13 G14 A06 A07 A08 T39 T41 T42 T43 T44|F20 F23 F24 F25 F26 F27|Q/10_MILESTONES.md e2e/map-explorer-stability.spec.ts e2e/map-performance-diagnostics.spec.ts e2e/release-candidate-ui.spec.ts
+Q06|6 P0 Research R05 Q04 Q05 T13|F05 F27 F29|Q/05_RESEARCH_PROTOCOL.md Q/08_RECEIPTS.md Q/10_MILESTONES.md

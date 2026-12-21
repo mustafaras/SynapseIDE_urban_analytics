@@ -1,0 +1,14 @@
+
+> synapse-ide-urban-analytics-workbench@0.9.0 test:analytics
+> vitest run src/engine src/features/urbanAnalytics src/services/data src/workers/pool src/centerpanel/Tools/__tests__/CoverageDiagnosticsPanel.test.tsx --maxWorkers=3
+
+
+ RUN  v4.1.9 <repo>
+
+
+ Test Files  66 passed (66)
+      Tests  1138 passed (1138)
+   Start at  14:58:52
+   Duration  33.27s (transform 9.13s, setup 0ms, import 31.53s, tests 6.71s, environment 38.04s)
+
+

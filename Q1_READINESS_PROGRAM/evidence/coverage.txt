@@ -1,0 +1,103 @@
+
+> synapse-ide-urban-analytics-workbench@0.9.0 test:coverage
+> vitest run --coverage src/engine src/features/urbanAnalytics src/services/data src/workers/pool src/centerpanel/Tools/__tests__/CoverageDiagnosticsPanel.test.tsx --maxWorkers=3 --coverage.reportsDirectory=<temp>/coverage
+
+Loaded  vitest@4.1.9  and  @vitest/coverage-v8@4.1.4 .
+Running mixed versions is not supported and may lead into bugs
+Update your dependencies and make sure the versions match.
+
+ RUN  v4.1.9 <repo>
+      Coverage enabled with v8
+
+
+ Test Files  66 passed (66)
+      Tests  1138 passed (1138)
+   Start at  15:01:32
+   Duration  53.43s (transform 12.69s, setup 0ms, import 49.92s, tests 11.75s, environment 55.79s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    87.3 |    66.44 |   89.59 |   88.47 |                   
+ engine/geoai/cv   |   93.89 |    82.84 |   92.85 |   96.51 |                   
+  ...Classifier.ts |     100 |    91.35 |     100 |     100 | ...93,342,408-415 
+  ...ctDetector.ts |   86.62 |       75 |   85.71 |   92.24 | 146,413-426       
+ engine/geoai/nlp  |   93.28 |    71.89 |     100 |   94.78 |                   
+  QueryToSQL.ts    |   96.84 |    73.91 |     100 |   98.56 | 833-836           
+  ...eGenerator.ts |   88.75 |    69.09 |     100 |      90 | ...75,718,725-726 
+ .../geoai/runtime |   58.97 |    46.59 |   57.89 |   57.71 |                   
+  ModelRegistry.ts |   94.11 |    84.21 |     100 |   93.54 | 24,30             
+  ...imeManager.ts |   98.36 |     86.2 |     100 |     100 | 83-112,184        
+  ...imeAdapter.ts |       0 |        0 |       0 |       0 | 16-158            
+ engine/simulation |   92.69 |    65.46 |   95.22 |   92.55 |                   
+  ...arAutomata.ts |   95.41 |    68.82 |      98 |   95.04 | ...50,727,745,877 
+  ...eIndicator.ts |   89.32 |    58.03 |   91.93 |    89.4 | ...,961,1124-1125 
+  ...timisation.ts |   94.48 |    70.13 |     100 |   94.21 | ...63,866,870,922 
+  ...Comparison.ts |   91.33 |    60.93 |   93.61 |   90.65 | ...51,458,462,565 
+  ...emDynamics.ts |   94.44 |     80.7 |     100 |   94.28 | ...16,727,730,735 
+ ...utocorrelation |   97.84 |    90.21 |     100 |   99.31 |                   
+  GetisOrdGi.ts    |   97.82 |    87.87 |     100 |     100 | 125-135,233       
+  GlobalMoransI.ts |   96.59 |    84.61 |     100 |   98.64 | 232               
+  LocalMoransI.ts  |    99.3 |    94.23 |     100 |     100 | 156,289,322       
+  ...ialWeights.ts |   97.32 |    90.41 |     100 |   98.73 | 423-424           
+ ...ial-stats/math |   96.31 |    80.82 |     100 |   99.24 |                   
+  distributions.ts |   90.24 |       76 |     100 |   97.93 | 62,233            
+  eigen.ts         |     100 |     92.3 |     100 |     100 | 53                
+  linalg.ts        |   99.37 |       90 |     100 |     100 | 234               
+ ...s/multivariate |   98.86 |    83.87 |     100 |   99.28 |                   
+  ...erAnalysis.ts |   98.81 |    82.89 |     100 |   99.02 | 178,408           
+  PCA.ts           |   98.98 |    88.23 |     100 |     100 | 45,156            
+ ...ats/regression |   88.09 |    72.87 |   86.11 |   89.57 |                   
+  GWR.ts           |   93.42 |       80 |      85 |   92.68 | ...61,666-668,740 
+  OLS.ts           |    82.7 |    65.59 |    87.5 |   86.37 | 51-62,479-530,565 
+ ...spatiotemporal |   91.71 |    76.22 |    97.5 |   92.68 |                   
+  ...ngHotSpots.ts |   91.71 |    76.22 |    97.5 |   92.68 | ...23,528,591,634 
+ engine/wasm       |   92.54 |    79.05 |   95.23 |   91.57 |                   
+  ...lIndexWASM.ts |   92.54 |    79.05 |   95.23 |   91.57 | ...44,564-569,729 
+ ...e/wasm/workers |       0 |        0 |       0 |       0 |                   
+  ...rkerClient.ts |       0 |        0 |       0 |       0 | 30-143            
+  ...dex.worker.ts |       0 |        0 |       0 |       0 | 24-106            
+ ...cs/calculators |   92.64 |    50.77 |     100 |   97.59 |                   
+  accessibility.ts |   87.17 |    47.82 |     100 |   93.93 | 83-84             
+  energyClimate.ts |     100 |       75 |     100 |     100 | 115-136           
+  environment.ts   |    90.9 |    52.17 |     100 |     100 | 26,58-176         
+  ...Innovation.ts |     100 |       50 |     100 |     100 | 14-79             
+  ...ageCulture.ts |     100 |       50 |     100 |     100 | 10-51             
+  morphology.ts    |    92.5 |     56.6 |     100 |   97.14 | 104               
+  ...Resilience.ts |    91.3 |     62.5 |     100 |   90.47 | 7,11              
+  resilience.ts    |     100 |    48.48 |     100 |     100 | ...18,160-168,206 
+  sdg11.ts         |   86.95 |    41.79 |     100 |   97.56 | 116               
+  ...iveability.ts |     100 |    66.66 |     100 |     100 | 170               
+  socioeconomic.ts |   91.52 |    47.91 |     100 |     100 | 25,54-224         
+  ...rtMobility.ts |     100 |       50 |     100 |     100 | 70-191            
+  ...mLandscape.ts |   76.19 |    56.81 |     100 |   87.87 | 9-10,18-19        
+  ...astructure.ts |     100 |       50 |     100 |     100 | 10-70             
+ ...ics/indicators |   92.89 |    86.41 |   94.91 |   94.26 |                   
+  shared.ts        |   91.03 |    85.43 |   93.02 |   92.56 | ...13,429,452-453 
+ ...ata/connectors |    81.8 |    65.34 |      92 |   84.74 |                   
+  COGReader.ts     |   76.47 |     57.2 |   89.65 |   80.78 | ...26-628,632-634 
+  STACClient.ts    |   87.37 |    73.14 |    90.9 |   87.95 | ...9-40,63-68,120 
+  ...bConnector.ts |   89.62 |    73.83 |   95.83 |    90.9 | ...90,116-121,526 
+ .../data/pipeline |    64.9 |    53.38 |   71.53 |    67.5 |                   
+  columnarIO.ts    |    64.9 |    53.38 |   71.53 |    67.5 | ...1166-1185,1224 
+ workers/pool      |   75.37 |     60.6 |   82.92 |      77 |                   
+  ...WorkerPool.ts |   76.34 |    60.83 |    82.5 |   76.11 | ...91,395,449,456 
+  ...efinitions.ts |   61.53 |    58.33 |     100 |     100 | 194-197,199       
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 87.3% ( 6051/6931 )
+Branches     : 66.44% ( 2729/4107 )
+Functions    : 89.59% ( 990/1105 )
+Lines        : 88.47% ( 5326/6020 )
+================================================================================
+ERROR: Coverage for lines (57.71%) does not meet "src/engine/geoai/runtime/**/*.ts" threshold (85%)
+ERROR: Coverage for functions (57.89%) does not meet "src/engine/geoai/runtime/**/*.ts" threshold (90%)
+ERROR: Coverage for statements (58.97%) does not meet "src/engine/geoai/runtime/**/*.ts" threshold (85%)
+ERROR: Coverage for branches (46.59%) does not meet "src/engine/geoai/runtime/**/*.ts" threshold (65%)
+ERROR: Coverage for lines (71.97%) does not meet "src/engine/wasm/**/*.ts" threshold (85%)
+ERROR: Coverage for functions (71.42%) does not meet "src/engine/wasm/**/*.ts" threshold (90%)
+ERROR: Coverage for statements (74.56%) does not meet "src/engine/wasm/**/*.ts" threshold (85%)
+ERROR: Coverage for branches (61.9%) does not meet "src/engine/wasm/**/*.ts" threshold (70%)
+
