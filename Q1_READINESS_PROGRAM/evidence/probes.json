@@ -1,0 +1,405 @@
+{
+  "evidence": {
+    "after201": 200,
+    "originalRetained": false,
+    "sameIdTitle": "Replacement",
+    "patchedRun": [
+      "0",
+      "r2"
+    ],
+    "originalRun": "r1"
+  },
+  "fitness": {
+    "control": {
+      "status": "ready",
+      "score": 100,
+      "crs": "projected",
+      "missing": []
+    },
+    "partialCounts": {
+      "status": "ready",
+      "score": 100,
+      "crs": "projected",
+      "missing": []
+    },
+    "noModeOrSource": {
+      "status": "ready",
+      "score": 100,
+      "crs": "projected",
+      "missing": []
+    },
+    "unverifiedCode": {
+      "status": "ready",
+      "score": 100,
+      "crs": "projected",
+      "missing": []
+    },
+    "mixed": {
+      "status": "warning",
+      "score": 65,
+      "crs": "projected",
+      "missing": []
+    }
+  },
+  "workflows": {
+    "sameScoresWithDifferentPaths": true,
+    "sameScoresBeyondCap": true,
+    "report": "Fixture ranks Innovation Quay as the strongest candidate with a suitability score of 96.4 and a robustness score of 84.0. Constraint masking reduced all scores by 0.0%, and the top-three robustness average is 84.0. Sensitivity testing across 800 Monte Carlo iterations produced a 40.3-point spread between the highest- and lowest-ranked areas, which is suitable for briefing and shortlist review.",
+    "runKeys": [
+      "runId",
+      "flowId",
+      "label",
+      "insertedAt",
+      "paragraph",
+      "paragraphPreview",
+      "paragraphFull",
+      "mapOutputs",
+      "chartOutputs",
+      "dataOutputs"
+    ],
+    "sameScoresWithDifferentPois": true,
+    "accessibilityReadiness": "ready",
+    "requiredCrs": null
+  },
+  "weights": {
+    "cornerOnly": true,
+    "cornerRotated": false,
+    "sharedSplitEdge": false
+  },
+  "moran": {
+    "control": {
+      "statistic": "Moran's I",
+      "observed": 0.3333333333333333,
+      "expected": -0.3333333333333333,
+      "variance": 0.14814814814814814,
+      "zScore": 1.7320508075688772,
+      "pValue": 0.53,
+      "permutations": 99
+    },
+    "constant": {
+      "statistic": "Moran's I",
+      "observed": 0,
+      "expected": -0.3333333333333333,
+      "variance": 0.14814814814814814,
+      "zScore": 0.8660254037844386,
+      "pValue": 1,
+      "permutations": 99
+    },
+    "nonFinite": {
+      "statistic": "Moran's I",
+      "observed": "NaN",
+      "expected": -0.3333333333333333,
+      "variance": 0.14814814814814814,
+      "zScore": "NaN",
+      "pValue": 0.01,
+      "permutations": 99
+    },
+    "fractional": {
+      "statistic": "Moran's I",
+      "observed": 0.3333333333333333,
+      "expected": -0.3333333333333333,
+      "variance": 0.14814814814814814,
+      "zScore": 1.7320508075688772,
+      "pValue": 0.5714285714285714,
+      "permutations": 2.5
+    }
+  },
+  "adapter": {
+    "exports": [
+      "Column",
+      "Feature",
+      "Geometry",
+      "generic",
+      "geojson",
+      "ol"
+    ],
+    "geojson": [
+      "deserialize",
+      "serialize"
+    ],
+    "fetchAttempted": false,
+    "message": "Cannot read properties of undefined (reading 'deserialize')"
+  },
+  "registryCount": 81,
+  "registryOnly": [
+    "FAR",
+    "GSI",
+    "OSR",
+    "MXI",
+    "street_connectivity_alpha",
+    "street_connectivity_beta",
+    "street_connectivity_gamma",
+    "walk_score",
+    "transit_score",
+    "cumulative_opportunities",
+    "gravity_accessibility",
+    "NDVI",
+    "UHI_intensity",
+    "green_space_per_capita",
+    "tree_canopy_pct",
+    "impervious_pct",
+    "gini_coefficient",
+    "shannon_entropy",
+    "simpson_diversity",
+    "jobs_housing_balance",
+    "displacement_risk",
+    "social_vulnerability_index",
+    "flood_exposure",
+    "adaptive_capacity",
+    "compound_risk",
+    "sdg_11_1_1",
+    "sdg_11_2_1",
+    "sdg_11_3_1",
+    "sdg_11_5_1",
+    "sdg_11_6_1",
+    "sdg_11_6_2",
+    "sdg_11_7_1"
+  ],
+  "catalog": [
+    {
+      "kind": "vehicleKmTravelled",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "modeSplit",
+      "validity": "complete",
+      "requiredCrs": null
+    },
+    {
+      "kind": "transitServiceFrequency",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "cycleLaneConnectivity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "parkingUtilisation",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "averageCommuteTime",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "roadSafetyIndex",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "lastMileAccess",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "buildingEnergyIntensity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "renewableEnergyShare",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "carbonFootprintPerCapita",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "urbanAlbedo",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "coolingDegreeDays",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "evapotranspiration",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "embodiedCarbon",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "spacematrixPosition",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "blockDensityProfile",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "edgeDensity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "patchRichness",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "fractalDimension",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "skyViewFactor",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "streetWallContinuity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "buildingHeightVariance",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "socialCohesionIndex",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "culturalFacilityAccess",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "childFriendlyScore",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "ageFriendlyScore",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "foodDesertIndex",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "publicSpaceQuality",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "nighttimeEconomy",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "waterConsumptionPerCapita",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "stormwaterRunoffCoeff",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "sewerCapacityRatio",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "roadPavementCondition",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "utilityReliability",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "greenInfrastructureRatio",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "planningPermitEfficiency",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "openDataMaturity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "smartCityReadiness",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "publicParticipationRate",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "intermodalIntegration",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "heritageDensity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "facadeIntactness",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "culturalLandscapeDiversity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "intangibleHeritageVitality",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "publicSpacePerCapita_adj",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "essentialServiceProximity",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "housingDensityRisk",
+      "validity": "missing",
+      "requiredCrs": null
+    },
+    {
+      "kind": "digitalAccessEquity",
+      "validity": "missing",
+      "requiredCrs": null
+    }
+  ]
+}

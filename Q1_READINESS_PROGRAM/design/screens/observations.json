@@ -1,0 +1,202 @@
+[
+  {
+    "id": "01-ide",
+    "width": 1440,
+    "height": 900,
+    "buttons": 53,
+    "boxesUnder24": 9,
+    "textNodeSizes": {
+      "11px": 30,
+      "12px": 8,
+      "14px": 8,
+      "44px": 1,
+      "13.5px": 1,
+      "13px": 2,
+      "10px": 24,
+      "15px": 1,
+      "9px": 18
+    },
+    "rootScrollWidth": 1440,
+    "rootClientWidth": 1440
+  },
+  {
+    "id": "02-urban",
+    "width": 1440,
+    "height": 900,
+    "buttons": 95,
+    "boxesUnder24": 29,
+    "textNodeSizes": {
+      "16px": 5,
+      "11px": 64,
+      "9px": 2,
+      "12px": 27,
+      "10px": 25,
+      "13px": 13,
+      "14px": 4,
+      "12.5px": 18,
+      "22px": 15,
+      "6px": 1,
+      "8px": 2,
+      "11.5px": 7,
+      "10.5px": 5,
+      "9.5px": 2
+    },
+    "rootScrollWidth": 1440,
+    "rootClientWidth": 1440
+  },
+  {
+    "id": "03-workflows",
+    "width": 1440,
+    "height": 900,
+    "buttons": 76,
+    "boxesUnder24": 4,
+    "textNodeSizes": {
+      "16px": 5,
+      "11px": 45,
+      "9px": 2,
+      "12px": 21,
+      "10px": 13,
+      "13px": 13,
+      "14px": 4,
+      "12.5px": 18,
+      "22px": 15,
+      "6px": 1,
+      "8px": 2,
+      "10.5px": 8,
+      "11.5px": 7,
+      "9.5px": 2
+    },
+    "rootScrollWidth": 1440,
+    "rootClientWidth": 1440
+  },
+  {
+    "id": "04-suitability",
+    "width": 1440,
+    "height": 900,
+    "buttons": 76,
+    "boxesUnder24": 4,
+    "textNodeSizes": {
+      "16px": 5,
+      "11px": 47,
+      "9px": 2,
+      "12px": 21,
+      "10px": 13,
+      "13px": 13,
+      "14px": 4,
+      "12.5px": 18,
+      "22px": 15,
+      "6px": 1,
+      "8px": 2,
+      "10.5px": 8,
+      "11.5px": 7,
+      "9.5px": 2
+    },
+    "rootScrollWidth": 1440,
+    "rootClientWidth": 1440
+  },
+  {
+    "id": "05-short",
+    "width": 1280,
+    "height": 600,
+    "buttons": 64,
+    "boxesUnder24": 5,
+    "textNodeSizes": {
+      "16px": 5,
+      "11px": 45,
+      "9px": 2,
+      "12px": 20,
+      "10px": 12,
+      "13px": 13,
+      "14px": 4,
+      "12.5px": 10,
+      "22px": 7,
+      "6px": 1,
+      "8px": 2,
+      "11.5px": 7,
+      "10.5px": 5,
+      "9.5px": 2
+    },
+    "rootScrollWidth": 1280,
+    "rootClientWidth": 1280
+  },
+  {
+    "id": "05b-without-detail",
+    "width": 1280,
+    "height": 600,
+    "buttons": 64,
+    "boxesUnder24": 5,
+    "textNodeSizes": {
+      "16px": 5,
+      "11px": 45,
+      "9px": 2,
+      "12px": 20,
+      "10px": 12,
+      "13px": 13,
+      "14px": 4,
+      "12.5px": 10,
+      "22px": 7,
+      "6px": 1,
+      "8px": 2,
+      "11.5px": 7,
+      "10.5px": 5,
+      "9.5px": 2
+    },
+    "rootScrollWidth": 1280,
+    "rootClientWidth": 1280
+  },
+  {
+    "id": "06-start",
+    "width": 1440,
+    "height": 900,
+    "buttons": 6,
+    "boxesUnder24": 0,
+    "textNodeSizes": {
+      "10px": 9,
+      "14px": 1,
+      "13px": 9,
+      "11px": 7,
+      "12px": 7
+    },
+    "rootScrollWidth": 1038,
+    "rootClientWidth": 1038
+  },
+  {
+    "id": "07-map",
+    "width": 1440,
+    "height": 900,
+    "buttons": 54,
+    "boxesUnder24": 15,
+    "textNodeSizes": {
+      "16px": 3,
+      "10px": 14,
+      "14px": 3,
+      "12px": 53,
+      "9px": 6,
+      "11px": 2,
+      "9.5px": 1
+    },
+    "rootScrollWidth": 1440,
+    "rootClientWidth": 1440
+  },
+  {
+    "id": "08-tablet",
+    "width": 768,
+    "height": 1024,
+    "buttons": 47,
+    "boxesUnder24": 16,
+    "textNodeSizes": {
+      "14px": 4,
+      "8.75px": 5,
+      "12.25px": 2,
+      "10.5px": 34,
+      "7.875px": 3,
+      "9px": 3,
+      "10px": 9,
+      "11px": 2,
+      "9.5px": 1,
+      "12px": 1
+    },
+    "rootScrollWidth": 768,
+    "rootClientWidth": 768
+  }
+]

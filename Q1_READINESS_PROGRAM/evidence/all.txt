@@ -1,0 +1,16 @@
+
+> synapse-ide-urban-analytics-workbench@0.9.0 test
+> vitest run --maxWorkers=3
+
+
+ RUN  v4.1.9 <repo>
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+ Test Files  301 passed (301)
+      Tests  3165 passed | 2 skipped (3167)
+   Start at  14:59:27
+   Duration  230.52s (transform 24.80s, setup 0ms, import 190.68s, tests 103.08s, environment 293.46s)
+
+

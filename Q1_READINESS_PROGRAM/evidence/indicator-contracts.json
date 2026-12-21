@@ -1,0 +1,572 @@
+[
+  {
+    "kind": "vehicleKmTravelled",
+    "formula": "VKT = Î£(AADTáµ¢ Ã— Láµ¢)",
+    "unit": "veh-km/day",
+    "inputs": [
+      "arterialAADT",
+      "arterialLengthKm",
+      "collectorAADT",
+      "collectorLengthKm",
+      "localAADT",
+      "localLengthKm"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "modeSplit",
+    "formula": "shareâ‚˜ = tripsâ‚˜ / Î£ trips",
+    "unit": "% sustainable share",
+    "inputs": [
+      "walkTrips",
+      "cycleTrips",
+      "transitTrips",
+      "carTrips"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "transitServiceFrequency",
+    "formula": "fÌ„ = total peak departures / observed stops",
+    "unit": "veh/hour",
+    "inputs": [
+      "totalPeakDepartures",
+      "observedStops"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "cycleLaneConnectivity",
+    "formula": "Connectivity = mean(Î±, min(Î²/1.5, 1), Î³) Ã— 100",
+    "unit": "index [0-100]",
+    "inputs": [
+      "nodes",
+      "edges",
+      "components"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "parkingUtilisation",
+    "formula": "Utilisation = occupied spaces / total spaces",
+    "unit": "ratio",
+    "inputs": [
+      "occupiedSpaces",
+      "totalSpaces"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "averageCommuteTime",
+    "formula": "TÌ„ = Î£(tripsâ‚˜ Ã— durationâ‚˜) / Î£ tripsâ‚˜",
+    "unit": "minutes",
+    "inputs": [
+      "walkTrips",
+      "walkMinutes",
+      "cycleTrips",
+      "cycleMinutes",
+      "transitTrips",
+      "transitMinutes",
+      "carTrips",
+      "carMinutes"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "roadSafetyIndex",
+    "formula": "RSI = crashes Ã— severity / (L Ã— AADT)",
+    "unit": "index",
+    "inputs": [
+      "annualCrashes",
+      "severityWeight",
+      "roadLengthKm",
+      "averageDailyTraffic"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "lastMileAccess",
+    "formula": "Access = population within 400 m / total population Ã— 100",
+    "unit": "%",
+    "inputs": [
+      "populationWithin400m",
+      "totalPopulation"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/transportMobility.ts"
+  },
+  {
+    "kind": "buildingEnergyIntensity",
+    "formula": "EUI = annual energy / floor area",
+    "unit": "kWh/mÂ²/yr",
+    "inputs": [
+      "annualEnergyKWh",
+      "floorAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "renewableEnergyShare",
+    "formula": "Renewable share = renewable energy / total energy Ã— 100",
+    "unit": "%",
+    "inputs": [
+      "renewableEnergyKWh",
+      "totalEnergyKWh"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "carbonFootprintPerCapita",
+    "formula": "tCOâ‚‚e/cap = Î£ sector emissions / population",
+    "unit": "tCOâ‚‚e/cap/yr",
+    "inputs": [
+      "buildingEmissionsTCO2e",
+      "transportEmissionsTCO2e",
+      "wasteEmissionsTCO2e",
+      "population"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "urbanAlbedo",
+    "formula": "Albedo = reflected shortwave / incoming shortwave",
+    "unit": "ratio [0-1]",
+    "inputs": [
+      "reflectedShortwave",
+      "incomingShortwave"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "coolingDegreeDays",
+    "formula": "CDD = Î£ max(Tmean - Tbase, 0)",
+    "unit": "degree-days",
+    "inputs": [
+      "meanWarmSeasonTempC",
+      "baseTempC",
+      "warmSeasonDays"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "evapotranspiration",
+    "formula": "ETâ‚€ = [0.408Î”(Rn-G) + Î³(900/(T+273))uâ‚‚(es-ea)] / [Î” + Î³(1 + 0.34uâ‚‚)]",
+    "unit": "mm/day",
+    "inputs": [
+      "netRadiationMJm2Day",
+      "soilHeatFluxMJm2Day",
+      "meanTemperatureC",
+      "windSpeed2m",
+      "saturationVapourPressureKPa",
+      "actualVapourPressureKPa",
+      "slopeVapourPressureCurve",
+      "psychrometricConstant"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "embodiedCarbon",
+    "formula": "Embodied carbon = Î£(massáµ¢ Ã— EFáµ¢) / floor area",
+    "unit": "kgCOâ‚‚e/mÂ²",
+    "inputs": [
+      "structuralMassKg",
+      "structuralFactor",
+      "envelopeMassKg",
+      "envelopeFactor",
+      "interiorMassKg",
+      "interiorFactor",
+      "floorAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/energyClimate.ts"
+  },
+  {
+    "kind": "spacematrixPosition",
+    "formula": "Spacematrix coordinate = (FSI, GSI)",
+    "unit": "FSI/GSI coordinate",
+    "inputs": [
+      "grossFloorAreaM2",
+      "plotAreaM2",
+      "footprintAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "blockDensityProfile",
+    "formula": "Profile = typology(FSI Ã— GSI)",
+    "unit": "profile class [A-F]",
+    "inputs": [
+      "grossFloorAreaM2",
+      "plotAreaM2",
+      "footprintAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "edgeDensity",
+    "formula": "ED = total edge length / landscape area",
+    "unit": "m/ha",
+    "inputs": [
+      "totalEdgeLengthM",
+      "landscapeAreaHa"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "patchRichness",
+    "formula": "Patch richness = count of distinct patch types",
+    "unit": "count",
+    "inputs": [
+      "patchTypeCount"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "fractalDimension",
+    "formula": "D = 2 ln(0.25P) / ln(A)",
+    "unit": "dimensionless",
+    "inputs": [
+      "perimeterM",
+      "areaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "skyViewFactor",
+    "formula": "SVF = visible sky solid angle / (2Ï€)",
+    "unit": "ratio [0-1]",
+    "inputs": [
+      "visibleSkySolidAngleSr"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "streetWallContinuity",
+    "formula": "Continuity = continuous frontage / total frontage Ã— 100",
+    "unit": "%",
+    "inputs": [
+      "continuousFrontageM",
+      "totalFrontageM"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "buildingHeightVariance",
+    "formula": "CV = standard deviation of height / mean height",
+    "unit": "coefficient of variation",
+    "inputs": [
+      "meanHeightM",
+      "stdDevHeightM"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/urbanFormLandscape.ts"
+  },
+  {
+    "kind": "socialCohesionIndex",
+    "formula": "Cohesion = mean(participation, trust, volunteering, support)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "civicParticipationPct",
+      "trustScore",
+      "volunteeringPct",
+      "neighbourSupportScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "culturalFacilityAccess",
+    "formula": "Access = Î£(opportunitiesâ±¼ Ã— e^(-Î² Ã— travel timeâ±¼))",
+    "unit": "gravity score",
+    "inputs": [
+      "museumOpportunities",
+      "museumTravelMinutes",
+      "libraryOpportunities",
+      "libraryTravelMinutes",
+      "theatreOpportunities",
+      "theatreTravelMinutes",
+      "beta"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "childFriendlyScore",
+    "formula": "Child-friendly score = mean(play, school, safety, air, mobility)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "playSpaceScore",
+      "schoolProximityScore",
+      "trafficSafetyScore",
+      "airQualityScore",
+      "independentMobilityScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "ageFriendlyScore",
+    "formula": "Age-friendly score = mean(8 WHO domain scores)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "transportScore",
+      "housingScore",
+      "participationScore",
+      "respectScore",
+      "civicInclusionScore",
+      "communicationScore",
+      "healthServicesScore",
+      "outdoorSpaceScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "foodDesertIndex",
+    "formula": "Food desert index = population beyond catchment / total population Ã— 100",
+    "unit": "%",
+    "inputs": [
+      "populationBeyondFreshFoodCatchment",
+      "totalPopulation"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "publicSpaceQuality",
+    "formula": "Public-space quality = mean(cleanliness, amenity, safety, comfort)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "cleanlinessScore",
+      "amenityScore",
+      "safetyScore",
+      "comfortScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "nighttimeEconomy",
+    "formula": "Nighttime economy = late-opening establishments / commercial area",
+    "unit": "establishments/kmÂ²",
+    "inputs": [
+      "establishmentsOpenLate",
+      "commercialAreaKm2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/socialLiveability.ts"
+  },
+  {
+    "kind": "waterConsumptionPerCapita",
+    "formula": "Q_supply / population",
+    "unit": "litres/cap/day",
+    "inputs": [
+      "dailyWaterSupplyLitres",
+      "population"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "stormwaterRunoffCoeff",
+    "formula": "C = sum(c_i * A_i) / A_total",
+    "unit": "ratio [0-1]",
+    "inputs": [
+      "imperviousCoeff",
+      "imperviousAreaM2",
+      "mixedCoeff",
+      "mixedAreaM2",
+      "permeableCoeff",
+      "permeableAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "sewerCapacityRatio",
+    "formula": "peak flow / design capacity",
+    "unit": "ratio",
+    "inputs": [
+      "peakFlowM3s",
+      "designCapacityM3s"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "roadPavementCondition",
+    "formula": "weighted mean PCI",
+    "unit": "PCI [0-100]",
+    "inputs": [
+      "arterialPci",
+      "arterialLaneKm",
+      "collectorPci",
+      "collectorLaneKm",
+      "localPci",
+      "localLaneKm"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "utilityReliability",
+    "formula": "1 - (outage hours / total hours)",
+    "unit": "ratio [0-1]",
+    "inputs": [
+      "outageHoursPerYear",
+      "totalHoursPerYear"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "greenInfrastructureRatio",
+    "formula": "(permeable + green surface) / total area",
+    "unit": "ratio [0-1]",
+    "inputs": [
+      "greenSurfaceM2",
+      "permeableSurfaceM2",
+      "overlapSurfaceM2",
+      "totalAreaM2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/waterInfrastructure.ts"
+  },
+  {
+    "kind": "planningPermitEfficiency",
+    "formula": "mean processing days",
+    "unit": "days",
+    "inputs": [
+      "totalProcessingDays",
+      "permitCount"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/governanceInnovation.ts"
+  },
+  {
+    "kind": "openDataMaturity",
+    "formula": "mean(dataset coverage, API availability, update frequency, metadata quality)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "datasetCoverageScore",
+      "apiAvailabilityScore",
+      "updateFrequencyScore",
+      "metadataQualityScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/governanceInnovation.ts"
+  },
+  {
+    "kind": "smartCityReadiness",
+    "formula": "mean(ICT infrastructure, digital services, open data, engagement)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "ictInfrastructureScore",
+      "digitalServicesScore",
+      "openDataScore",
+      "civicEngagementScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/governanceInnovation.ts"
+  },
+  {
+    "kind": "publicParticipationRate",
+    "formula": "(participants or submissions / planning actions) / population * 1,000",
+    "unit": "participants per action per 1,000 residents",
+    "inputs": [
+      "totalParticipantsOrSubmissions",
+      "planningActionCount",
+      "population"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/governanceInnovation.ts"
+  },
+  {
+    "kind": "intermodalIntegration",
+    "formula": "mean(transfer time, fare integration, information continuity, station design)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "transferTimeScore",
+      "fareIntegrationScore",
+      "informationContinuityScore",
+      "stationDesignScore"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/governanceInnovation.ts"
+  },
+  {
+    "kind": "heritageDensity",
+    "formula": "listed assets / area",
+    "unit": "count/km2",
+    "inputs": [
+      "listedAssets",
+      "areaKm2"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/heritageCulture.ts"
+  },
+  {
+    "kind": "facadeIntactness",
+    "formula": "preserved elements / original elements * 100",
+    "unit": "%",
+    "inputs": [
+      "preservedFacadeElements",
+      "totalOriginalFacadeElements"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/heritageCulture.ts"
+  },
+  {
+    "kind": "culturalLandscapeDiversity",
+    "formula": "normalised Shannon entropy of landscape character shares",
+    "unit": "index [0-1]",
+    "inputs": [
+      "historicCoreArea",
+      "waterfrontArea",
+      "agrarianArea",
+      "industrialArea",
+      "ecologicalArea"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/heritageCulture.ts"
+  },
+  {
+    "kind": "intangibleHeritageVitality",
+    "formula": "mean(normalised practitioner count, event frequency, transmission)",
+    "unit": "index [0-100]",
+    "inputs": [
+      "practitionerCount",
+      "benchmarkPractitionerCount",
+      "annualEventCount",
+      "benchmarkEventCount",
+      "apprenticeCount",
+      "benchmarkApprenticeCount"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/heritageCulture.ts"
+  },
+  {
+    "kind": "publicSpacePerCapita_adj",
+    "formula": "usable outdoor space / population",
+    "unit": "m2/cap",
+    "inputs": [
+      "usableOutdoorSpaceM2",
+      "population"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/pandemicResilience.ts"
+  },
+  {
+    "kind": "essentialServiceProximity",
+    "formula": "population within 15-minute walk / total population * 100",
+    "unit": "%",
+    "inputs": [
+      "populationWithin15MinWalk",
+      "totalPopulation"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/pandemicResilience.ts"
+  },
+  {
+    "kind": "housingDensityRisk",
+    "formula": "overcrowding * building age risk * ventilation risk * 100",
+    "unit": "composite [0-100]",
+    "inputs": [
+      "overcrowdingIndex",
+      "buildingAgeRisk",
+      "ventilationRisk"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/pandemicResilience.ts"
+  },
+  {
+    "kind": "digitalAccessEquity",
+    "formula": "Gini(broadband subscription rates by income decile)",
+    "unit": "Gini [0-1]",
+    "inputs": [
+      "decile1",
+      "decile2",
+      "decile3",
+      "decile4",
+      "decile5",
+      "decile6",
+      "decile7",
+      "decile8",
+      "decile9",
+      "decile10"
+    ],
+    "calculator": "src/features/urbanAnalytics/calculators/pandemicResilience.ts"
+  }
+]
